@@ -221,6 +221,9 @@ static std::optional<std::pair<int, int>> m_grouped_fp8_gemm_nt_masked(const std
     const auto& [num_groups_, n, k_] = get_shape<3>(b.first);
     const auto& [num_groups__, m_, n_] = get_shape<3>(d);
     const auto& num_groups___ = static_cast<int>(masked_m.numel());
+    printf("num_groups checks: "
+       "num_groups=%d, num_groups_=%d, num_groups__=%d, num_groups___=%d\n",
+       num_groups, num_groups_, num_groups__, num_groups___);
     DG_HOST_ASSERT(num_groups == num_groups_ and num_groups == num_groups__ and num_groups == num_groups___);
     DG_HOST_ASSERT(m == m_ and n == n_ and k == k_);
     DG_HOST_ASSERT(expected_m > 0 and m > 0 and n > 0 and k > 0 and num_groups > 0);
